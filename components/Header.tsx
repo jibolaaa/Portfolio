@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "next-view-transitions";
+import { Link } from "@/components/TLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";

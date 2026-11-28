@@ -6,6 +6,10 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import CursorLabel from "@/components/CursorLabel";
 import { themeScript } from "@/lib/theme";
+import { introScript } from "@/lib/introScript";
+import Intro from "@/components/Intro";
+import Curtain from "@/components/Curtain";
+import PreviewPanel from "@/components/PreviewPanel";
 import "./globals.css";
 
 const sans = localFont({
@@ -37,14 +41,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <ViewTransitions>
       <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
         <head>
-          <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+          <script dangerouslySetInnerHTML={{ __html: themeScript + introScript }} />
         </head>
         <body>
+          <div className="intro-veil" aria-hidden="true">
+            <div className="iv-name">
+              <span className="iv-m"><span className="iv-w">Ibrahim</span></span>{" "}
+              <span className="iv-m"><span className="iv-w serif">Raji</span></span>
+            </div>
+            <span className="iv-bar" />
+          </div>
+          <Intro />
           <SmoothScroll />
           <Header />
           <main>{children}</main>
           <Footer />
           <CursorLabel />
+          <Curtain />
+          <PreviewPanel />
         </body>
       </html>
     </ViewTransitions>

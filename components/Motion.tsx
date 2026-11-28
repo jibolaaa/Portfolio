@@ -2,12 +2,14 @@
 
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useReady } from "@/lib/intro";
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
 
 /* One line of a heading that rises out of a mask and comes into focus. */
 export function Line({ children, delay = 0, className = "", inView = false }: { children: ReactNode; delay?: number; className?: string; inView?: boolean }) {
   const reduce = useReducedMotion();
+  const ready = useReady();
   const hidden = { y: reduce ? 0 : "108%", opacity: reduce ? 0 : 1, filter: reduce ? "none" : "blur(10px)" };
   const shown = { y: 0, opacity: 1, filter: "blur(0px)" };
   return (
@@ -15,7 +17,7 @@ export function Line({ children, delay = 0, className = "", inView = false }: { 
       <motion.span
         className="ln-in"
         initial={hidden}
-        {...(inView ? { whileInView: shown, viewport: { once: true, margin: "0px 0px -12% 0px" } } : { animate: shown })}
+        {...(inView ? { whileInView: shown, viewport: { once: true, margin: "0px 0px -12% 0px" } } : { animate: ready ? shown : hidden })}
         transition={{ duration: reduce ? 0.4 : 1, ease, delay }}
       >
         {children}
@@ -27,6 +29,7 @@ export function Line({ children, delay = 0, className = "", inView = false }: { 
 /* Fades and lifts in, on load or when scrolled into view. */
 export function Rise({ children, delay = 0, className = "", inView = true, y = 28, as = "div" }: { children: ReactNode; delay?: number; className?: string; inView?: boolean; y?: number; as?: "div" | "p" | "li" | "section" | "figure" }) {
   const reduce = useReducedMotion();
+  const ready = useReady();
   const M = motion[as] as typeof motion.div;
   const hidden = { opacity: 0, y: reduce ? 0 : y };
   const shown = { opacity: 1, y: 0 };
@@ -34,7 +37,7 @@ export function Rise({ children, delay = 0, className = "", inView = true, y = 2
     <M
       className={className}
       initial={hidden}
-      {...(inView ? { whileInView: shown, viewport: { once: true, margin: "0px 0px -10% 0px" } } : { animate: shown })}
+      {...(inView ? { whileInView: shown, viewport: { once: true, margin: "0px 0px -10% 0px" } } : { animate: ready ? shown : hidden })}
       transition={{ duration: 0.9, ease, delay }}
     >
       {children}

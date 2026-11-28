@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "next-view-transitions";
+import { Link } from "@/components/TLink";
 import { nav, site } from "@/lib/site";
 
 export default function Footer() {

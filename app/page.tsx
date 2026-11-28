@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Link } from "next-view-transitions";
+import { Link } from "@/components/TLink";
 import { Line, Rise } from "@/components/Motion";
 import Hero, { ChatButton } from "@/components/Hero";
 import Showcase from "@/components/work/Showcase";

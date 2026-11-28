@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "next-view-transitions";
+import { Link } from "@/components/TLink";
 import { projects } from "@/lib/site";
 import { Arrow } from "../Icons";
 import { Rise } from "../Motion";

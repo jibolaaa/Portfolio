@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { Link } from "next-view-transitions";
+import { Link } from "@/components/TLink";
 import ProjectCover from "./ProjectCover";
 import type { Project } from "@/lib/site";
 

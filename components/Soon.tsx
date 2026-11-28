@@ -1,4 +1,4 @@
-import { Link } from "next-view-transitions";
+import { Link } from "@/components/TLink";
 import { Line, Rise } from "./Motion";
 
 /* Placeholder while Home is being approved. */

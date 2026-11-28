@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from "motion/react";
-import { Link } from "next-view-transitions";
+import { Link } from "@/components/TLink";
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import ProjectCover from "../ProjectCover";
 import { Arrow, Next, Pause } from "../Icons";
