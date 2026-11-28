@@ -4,6 +4,7 @@ import { ViewTransitions } from "next-view-transitions";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
+import CursorLabel from "@/components/CursorLabel";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main>{children}</main>
           <Footer />
+          <CursorLabel />
         </body>
       </html>
     </ViewTransitions>

@@ -19,7 +19,7 @@ export default function HeroPhoto() {
         whileTap={{ scale: 0.98 }}
       >
         <span className="pol-media tall">
-          <Image src="/img/ibrahim-4x5.webp" alt="Ibrahim Raji in an olive jacket and tie" fill priority sizes="(min-width: 900px) 30vw, 70vw" style={{ objectFit: "cover" }} />
+          <Image src="/img/ibrahim-4x5.webp" alt="Ibrahim Raji in an olive jacket and tie" fill priority sizes="(min-width: 900px) 30vw, 36vw" style={{ objectFit: "cover" }} />
         </span>
         <figcaption className="pol-cap">Ibrahim Raji</figcaption>
       </motion.figure>

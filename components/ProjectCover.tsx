@@ -1,7 +1,5 @@
 import Image from "next/image";
-import type { Project } from "@/lib/site";
-
-const unsplash = (id: string) => `https://images.unsplash.com/${id}?fm=jpg&fit=crop&w=1600&q=75`;
+import { unsplash, type Project } from "@/lib/site";
 
 /* The same pictures the current portfolio uses for each project. */
 export default function ProjectCover({ slug, sizes = "(min-width: 900px) 45vw, 90vw" }: { slug: Project["slug"]; sizes?: string }) {
