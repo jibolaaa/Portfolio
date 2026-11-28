@@ -5,8 +5,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Arrow, Chat } from "./Icons";
 import { budgets, needs, site, waText } from "@/lib/site";
 
-/* The access key from web3forms.com. It is public by design: it can only deliver messages to Ibrahim's inbox. */
-const KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
+/* The access key for the "Portfolio contact" form on web3forms.com. It is public by design: it can only deliver messages to Ibrahim's inbox. */
+const KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "941723d6-4132-42cd-a28a-c8e2e0158bbe";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Errors = Partial<Record<"name" | "email" | "details", string>>;

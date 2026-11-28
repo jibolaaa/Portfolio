@@ -3,7 +3,6 @@ import { Link } from "next-view-transitions";
 import { Line, Rise } from "@/components/Motion";
 import Hero, { ChatButton } from "@/components/Hero";
 import Showcase from "@/components/work/Showcase";
-import PreviewBar from "@/components/PreviewBar";
 import { Arrow } from "@/components/Icons";
 import { services, waText } from "@/lib/site";
 
@@ -58,7 +57,6 @@ export default function Home() {
           <ChatButton />
         </Rise>
       </section>
-      <PreviewBar />
     </>
   );
 }
