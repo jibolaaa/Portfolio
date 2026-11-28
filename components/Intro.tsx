@@ -6,7 +6,7 @@ import { setReady } from "@/lib/intro";
 const ease = "cubic-bezier(.7,0,.2,1)";
 
 /* The opening: "Ibrahim Raji" rises, a line draws under it, then the panel lifts to show the page. Once per visit. */
-export function play() {
+function play() {
   const root = document.documentElement;
   const veil = document.querySelector<HTMLElement>(".intro-veil");
   if (!veil) { setReady(true); return; }
@@ -34,9 +34,6 @@ export default function Intro() {
   useEffect(() => {
     if (document.documentElement.classList.contains("intro")) play();
     else setReady(true);
-    const replay = () => play();
-    window.addEventListener("replay-intro", replay);
-    return () => window.removeEventListener("replay-intro", replay);
   }, []);
   return null;
 }

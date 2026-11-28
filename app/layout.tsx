@@ -9,7 +9,6 @@ import { themeScript } from "@/lib/theme";
 import { introScript } from "@/lib/introScript";
 import Intro from "@/components/Intro";
 import Curtain from "@/components/Curtain";
-import PreviewPanel from "@/components/PreviewPanel";
 import "./globals.css";
 
 const sans = localFont({
@@ -58,7 +57,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <CursorLabel />
           <Curtain />
-          <PreviewPanel />
         </body>
       </html>
     </ViewTransitions>

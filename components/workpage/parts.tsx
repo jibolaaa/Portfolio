@@ -48,7 +48,7 @@ export function Reveal({ children, className = "" }: { children: ReactNode; clas
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: 1.1, ease: [0.7, 0, 0.2, 1] }}
     >
-      <motion.div className="reveal-in" style={{ y, scale: reduce ? 1 : 1.1 }}>{children}</motion.div>
+      <motion.div className="reveal-in" style={{ y, scale: reduce ? 1 : 1.04 }}>{children}</motion.div>
     </motion.div>
   );
 }
