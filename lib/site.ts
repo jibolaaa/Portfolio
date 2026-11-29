@@ -40,7 +40,8 @@ export type Project = {
   points: string[];
   stack: string[];
   links: ProjectLink[];
-  gallery: { src: string; alt: string }[];
+  /* wide: spans the full width on laptops. Screens (browser mockups) are shown wide, one per row on phones. */
+  gallery: { src: string; alt: string; wide?: boolean; screen?: boolean }[];
 };
 
 /* Details come from Ibrahim's CV and his current site. */
@@ -62,8 +63,9 @@ export const projects: Project[] = [
       { label: "Code", href: "https://github.com/jibolaaa/stride-store" },
     ],
     gallery: [
-      { src: "photo-1595950653106-6c9ebd614d3a", alt: "A pastel court shoe from the STRIDE store" },
-      { src: "photo-1606107557195-0e29a4b5b4aa", alt: "A green knit runner from the STRIDE store" },
+      { src: "/img/stride/sale.webp", alt: "The STRIDE store's Sale page: discounted pairs with prices in naira", wide: true, screen: true },
+      { src: "/img/stride/signin.webp", alt: "The back office sign-in, with a demo account for each staff role", screen: true },
+      { src: "/img/stride/overview.webp", alt: "The owner's overview in the back office: takings, pairs sold, profit and sizes to restock", screen: true },
     ],
   },
   {

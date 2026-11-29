@@ -1,39 +1,23 @@
 "use client";
 
 import { useEffect } from "react";
-import { setReady } from "@/lib/intro";
 
-const ease = "cubic-bezier(.7,0,.2,1)";
-
-/* The opening: "Ibrahim Raji" rises, a line draws under it, then the panel lifts to show the page. Once per visit. */
-function play() {
-  const root = document.documentElement;
-  const veil = document.querySelector<HTMLElement>(".intro-veil");
-  if (!veil) { setReady(true); return; }
-  root.classList.add("intro");
-  setReady(false);
-  const words = veil.querySelectorAll<HTMLElement>(".iv-w");
-  const bar = veil.querySelector<HTMLElement>(".iv-bar");
-  const name = veil.querySelector<HTMLElement>(".iv-name");
-  veil.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-  words.forEach((w, i) => w.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0)" }], { duration: 700, delay: 80 + i * 110, easing: ease, fill: "both" }));
-  bar?.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 750, delay: 250, easing: "cubic-bezier(.4,0,.2,1)", fill: "both" });
-  window.setTimeout(() => {
-    setReady(true);
-    name?.animate([{ transform: "translateY(0)" }, { transform: "translateY(-40px)" }], { duration: 700, easing: ease, fill: "both" });
-    const lift = veil.animate([{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }], { duration: 750, easing: ease, fill: "both" });
-    lift.onfinish = () => {
-      root.classList.remove("intro");
-      veil.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-      try { sessionStorage.setItem("intro-seen", "1"); } catch {}
-    };
-  }, 1150);
-}
-
+/* The opening ("Ibrahim Raji" rises, a line draws under it, the panel lifts) plays in CSS as soon as the page arrives;
+   see "opening name" in globals.css. This only tidies up once it and the first screen's entrance have finished. */
 export default function Intro() {
   useEffect(() => {
-    if (document.documentElement.classList.contains("intro")) play();
-    else setReady(true);
+    const root = document.documentElement;
+    if (!root.classList.contains("intro")) return;
+    try { sessionStorage.setItem("intro-seen", "1"); } catch {}
+    const running = document.getAnimations().filter((a) => {
+      const end = Number(a.effect?.getComputedTiming().endTime);
+      return Number.isFinite(end) && a.playState !== "finished";
+    });
+    let done = false;
+    const finish = () => { if (!done) { done = true; root.classList.remove("intro"); } };
+    Promise.allSettled(running.map((a) => a.finished)).then(finish);
+    const t = window.setTimeout(finish, 6000);
+    return () => window.clearTimeout(t);
   }, []);
   return null;
 }

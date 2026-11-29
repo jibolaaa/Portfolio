@@ -1,15 +1,26 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useReady } from "@/lib/intro";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
 
-/* One line of a heading that rises out of a mask and comes into focus. */
+/* One line of a heading that rises out of a mask and comes into focus.
+   On load it runs in CSS (.ln-css in globals.css), so it starts as soon as the page arrives instead of waiting for the scripts.
+   Lines further down the page rise when scrolled into view. */
 export function Line({ children, delay = 0, className = "", inView = false }: { children: ReactNode; delay?: number; className?: string; inView?: boolean }) {
+  if (!inView) {
+    return (
+      <span className={`ln ${className}`}>
+        <span className="ln-in ln-css" style={{ "--d": `${delay}s` } as CSSProperties}>{children}</span>
+      </span>
+    );
+  }
+  return <LineInView delay={delay} className={className}>{children}</LineInView>;
+}
+
+function LineInView({ children, delay, className }: { children: ReactNode; delay: number; className: string }) {
   const reduce = useReducedMotion();
-  const ready = useReady();
   const hidden = { y: reduce ? 0 : "108%", opacity: reduce ? 0 : 1, filter: reduce ? "none" : "blur(10px)" };
   /* The blur is dropped once the line has landed: Safari clips a filtered line to its box, which cut off the tails of y, p and j. */
   const shown = { y: 0, opacity: 1, filter: reduce ? "none" : "blur(0px)", transitionEnd: { filter: "none" } };
@@ -18,7 +29,8 @@ export function Line({ children, delay = 0, className = "", inView = false }: { 
       <motion.span
         className="ln-in"
         initial={hidden}
-        {...(inView ? { whileInView: shown, viewport: { once: true, margin: "0px 0px -12% 0px" } } : { animate: ready ? shown : hidden })}
+        whileInView={shown}
+        viewport={{ once: true, margin: "0px 0px -12% 0px" }}
         transition={{ duration: reduce ? 0.4 : 1, ease, delay }}
       >
         {children}
@@ -27,18 +39,26 @@ export function Line({ children, delay = 0, className = "", inView = false }: { 
   );
 }
 
-/* Fades and lifts in, on load or when scrolled into view. */
-export function Rise({ children, delay = 0, className = "", inView = true, y = 28, as = "div" }: { children: ReactNode; delay?: number; className?: string; inView?: boolean; y?: number; as?: "div" | "p" | "li" | "section" | "figure" }) {
+type RiseProps = { children: ReactNode; delay?: number; className?: string; inView?: boolean; y?: number; as?: "div" | "p" | "li" | "section" | "figure" };
+
+/* Fades and lifts in: on load in CSS (.rise-css), or with scripts when scrolled into view. */
+export function Rise({ children, delay = 0, className = "", inView = true, y = 28, as = "div" }: RiseProps) {
+  if (!inView) {
+    const Tag = as;
+    return <Tag className={`rise-css ${className}`} style={{ "--d": `${delay}s`, "--y": `${y}px` } as CSSProperties}>{children}</Tag>;
+  }
+  return <RiseInView delay={delay} className={className} y={y} as={as}>{children}</RiseInView>;
+}
+
+function RiseInView({ children, delay = 0, className = "", y = 28, as = "div" }: RiseProps) {
   const reduce = useReducedMotion();
-  const ready = useReady();
   const M = motion[as] as typeof motion.div;
-  const hidden = { opacity: 0, y: reduce ? 0 : y };
-  const shown = { opacity: 1, y: 0 };
   return (
     <M
       className={className}
-      initial={hidden}
-      {...(inView ? { whileInView: shown, viewport: { once: true, margin: "0px 0px -10% 0px" } } : { animate: ready ? shown : hidden })}
+      initial={{ opacity: 0, y: reduce ? 0 : y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: 0.9, ease, delay }}
     >
       {children}

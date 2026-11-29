@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { LagosTime, Line, Magnetic, Rise } from "./Motion";
 import { Arrow, Chat } from "./Icons";
 import HeroPhoto from "./HeroPhoto";
 import { site } from "@/lib/site";
-import { useReady } from "@/lib/intro";
 
 const spring = { type: "spring", stiffness: 70, damping: 14 } as const;
 
@@ -54,13 +54,12 @@ export function ChatButton({ label = "Message me on WhatsApp" }: { label?: strin
 /* Phones: a small print of the photo beside "Hi, I'm", so it shows without scrolling. */
 function SmallPrint() {
   const reduce = useReducedMotion();
-  const ready = useReady();
   return (
     <motion.figure
-      className="pol-frame print-sm"
-      initial={{ opacity: 0, y: reduce ? 0 : 50, rotate: 0 }}
-      animate={ready ? { opacity: 1, y: 0, rotate: reduce ? 0 : 4.5 } : { opacity: 0, y: reduce ? 0 : 50, rotate: 0 }}
-      transition={{ ...spring, delay: 0.5 }}
+      className="pol-frame print-sm drop-css"
+      style={{ "--d": ".5s", "--y": "50px", "--r": "4.5deg" } as CSSProperties}
+      initial={false}
+      animate={{ rotate: reduce ? 0 : 4.5 }}
       whileTap={{ rotate: 0, scale: 1.04 }}
     >
       <span className="pol-media tall">

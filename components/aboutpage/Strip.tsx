@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { poster } from "@/lib/img";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import Lightbox from "./Lightbox";
@@ -32,7 +33,7 @@ export default function Strip({ media }: { media?: TMedia[] }) {
           data-cursor={m.video ? "Play" : "View"}
         >
           <span className="tp-media">
-            {m.video ? <Clip m={m} /> : <Image src={m.src} alt={m.alt} fill sizes="(min-width: 900px) 300px, 60vw" style={{ objectFit: "cover" }} />}
+            {m.video ? <Clip m={m} /> : <Image src={m.src} alt={m.alt} fill sizes="(min-width: 900px) 320px, 50vw" style={{ objectFit: "cover" }} />}
             {m.video && <span className="tp-badge">Clip</span>}
           </span>
           <span className="tp-cap">{m.cap}</span>
@@ -54,5 +55,6 @@ function Clip({ m }: { m: TMedia }) {
     io.observe(v);
     return () => io.disconnect();
   }, []);
-  return <video ref={ref} src={m.video} poster={m.src} muted loop playsInline preload="metadata" aria-label={m.alt} />;
+  /* The video only downloads once it scrolls into view; until then the poster is a small, resized still. */
+  return <video ref={ref} src={m.video} poster={poster(m.src, 640)} muted loop playsInline preload="none" aria-label={m.alt} />;
 }

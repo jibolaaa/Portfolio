@@ -20,10 +20,7 @@ const sans = localFont({
 });
 
 const serif = localFont({
-  src: [
-    { path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
-  ],
+  src: [{ path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" }],
   variable: "--font-serif",
   display: "swap",
 });

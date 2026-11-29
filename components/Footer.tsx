@@ -28,7 +28,7 @@ export default function Footer() {
         </div>
         <div className="foot-bot">
           <span>© 2026 {site.name}</span>
-          <button type="button" className="ul to-top" onClick={toTop}>Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg></button>
+          <button type="button" className="ul to-top" onClick={toTop}>Back to top<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg></button>
         </div>
       </div>
     </footer>

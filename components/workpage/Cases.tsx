@@ -36,9 +36,11 @@ export default function Cases() {
             </Rise>
           </div>
           {p.gallery.length > 0 && (
-            <div className="case-gallery">
+            <div className={`case-gallery${p.gallery.some((g) => g.screen) ? " screens" : ""}`}>
               {p.gallery.map((g) => (
-                <Reveal key={g.src} className="case-shot"><Photo id={g.src} alt={g.alt} sizes="(min-width: 900px) 540px, 46vw" /></Reveal>
+                <Reveal key={g.src} className={`case-shot${g.wide ? " wide" : ""}`}>
+                  <Photo id={g.src} alt={g.alt} sizes={g.screen ? (g.wide ? "(min-width: 900px) 1120px, 92vw" : "(min-width: 900px) 560px, 92vw") : "(min-width: 900px) 540px, 46vw"} />
+                </Reveal>
               ))}
             </div>
           )}

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { poster } from "@/lib/img";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -46,7 +47,7 @@ export default function Lightbox({ items, index, onIndex, onClose }: { items: TM
             style={{ ["--r" as string]: m.w / m.h }}
           >
             {m.video ? (
-              <video src={m.video} poster={m.src} autoPlay muted loop playsInline aria-label={m.alt} />
+              <video src={m.video} poster={poster(m.src, 1080)} autoPlay muted loop playsInline aria-label={m.alt} />
             ) : (
               <Image src={m.src} alt={m.alt} fill sizes="92vw" style={{ objectFit: "contain" }} draggable={false} />
             )}
