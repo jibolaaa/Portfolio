@@ -7,14 +7,14 @@ export const about = {
     { t: "How it fits together", d: "Planning the structure underneath: the data, the payments and who can see what." },
     { t: "Work businesses are proud of", d: "Building things owners are happy to show their customers." },
   ],
-  off: "When I’m not coding, I’m probably doom-scrolling, or playing CODM or FC.",
+  off: "not coding? doom-scrolling, codm, fc. i edit sometimes too.",
   now: "I’m looking for a graduate or junior engineering role, in Lagos or remote, and I build websites and systems for businesses.",
   nysc: "NYSC: awaiting mobilisation",
 };
 
 /* Photos and clips for each step. Sizes are the files' own, so the prints keep their shape. */
 export type TMedia = { src: string; alt: string; cap: string; w: number; h: number; video?: string };
-export type TStep = { year: string; title: string; text: string; media?: TMedia[]; cover?: "stride" };
+export type TStep = { year: string; title: string; text: string; media?: TMedia[] };
 
 export const timeline: TStep[] = [
   {
@@ -28,15 +28,16 @@ export const timeline: TStep[] = [
   },
   {
     year: "2025", title: "SIWES at SIFAX Group",
-    text: "Six months of IT support at Tin Can Island, Lagos: staff accounts on the company domain, computer repairs and LAN cabling.",
+    text: "Six months of IT support at SIFAX, Tin Can Island, Lagos. I added staff computers to the company domain: I configured the IP address, subnet mask and DNS, set up the admin account, joined the domain, then installed the apps staff needed and signed them in to the company portal. I also repaired computers, ran LAN cables and fixed network problems.",
     media: [
       { src: "/img/tl/2025-rack.webp", w: 1050, h: 1400, cap: "At the network rack, SIFAX", alt: "Ibrahim at an open network rack full of patch cables" },
+      { src: "/img/tl/2025-port.webp", video: "/media/sifax-port.mp4", w: 720, h: 1000, cap: "At the port, June 2025", alt: "Ibrahim in a SIFAX high-visibility vest at the container terminal" },
       { src: "/img/tl/2025-tincan.webp", w: 540, h: 920, cap: "Tin Can Island, 2025", alt: "Ibrahim and a colleague smiling outside at Tin Can Island" },
     ],
   },
   {
     year: "2026", title: "FireSafe, graded A",
-    text: "My final-year project, built with a friend. An ESP32 reads gas and temperature every five seconds, shows them on a screen and sounds a buzzer when it’s dangerous. A Flask server saves each reading and pushes alerts to our phone app. We made a lot of memories building it.",
+    text: "My final-year project, built with Imegu Favour, a close friend. An ESP32 reads gas and temperature every five seconds, shows them on a screen and sounds a buzzer when it’s dangerous. A Flask server saves each reading and pushes alerts to our phone app. We made a lot of memories building it.",
     media: [
       { src: "/img/tl/2026-device.webp", w: 1280, h: 960, cap: "The FireSafe unit", alt: "The FireSafe unit: sensors, a fan, a screen and batteries on a wooden board" },
       { src: "/img/tl/2026-test.webp", video: "/media/firesafe-test.mp4", w: 720, h: 900, cap: "Testing the gas sensor with perfume", alt: "Spraying perfume next to the FireSafe box to test the gas sensor" },
@@ -54,11 +55,6 @@ export const timeline: TStep[] = [
       { src: "/img/tl/grad-signout.webp", w: 1400, h: 1050, cap: "Sign-out day", alt: "Friends in shirts covered in signatures on sign-out day" },
       { src: "/img/tl/grad-thanks.webp", w: 1050, h: 1400, cap: "Thanksgiving", alt: "Two friends in green traditional outfits at the thanksgiving" },
     ],
-  },
-  {
-    year: "2026", title: "STRIDE",
-    text: "An online sneaker store with a Paystack checkout, and the back office the shop runs on, with a sign-in for each member of staff.",
-    cover: "stride",
   },
   { year: "Now", title: "Open to work", text: "Looking for a graduate or junior engineering role in Lagos or remote, and building websites and systems for businesses." },
 ];

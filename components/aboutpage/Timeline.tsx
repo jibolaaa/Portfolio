@@ -37,7 +37,7 @@ function Item({ t }: { t: (typeof timeline)[number] }) {
       <div className="tl-body">
         <h3>{t.title}</h3>
         <p>{t.text}</p>
-        <Strip media={t.media} cover={t.cover} />
+        <Strip media={t.media} />
       </div>
     </li>
   );

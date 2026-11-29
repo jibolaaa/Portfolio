@@ -69,9 +69,9 @@ export const projects: Project[] = [
   {
     slug: "firesafe", no: "02", kind: "Hardware and app", title: "FireSafe", year: "2026", tilt: 2, note: "Final-year project, graded A",
     line: "A fire and gas alarm that sends warnings to your phone. My final-year project.",
-    summary: "A fire and gas alarm. Sensors on an ESP32 sound a buzzer in the room and send readings to a server, which pushes warning, urgent and critical alerts to your phone. My final-year project, built in a team of two.",
+    summary: "A fire and gas alarm. Sensors on an ESP32 sound a buzzer in the room and send readings to a server, which pushes warning, urgent and critical alerts to your phone. My final-year project, built with Imegu Favour, a close friend.",
     points: [
-      "Co-built every layer with one teammate: ESP32 firmware in C++, a Flask API on Supabase and a React Native app.",
+      "Co-built every layer with Favour: ESP32 firmware in C++, a Flask API on Supabase and a React Native app.",
       "Every five seconds the ESP32 reads an MQ-2 gas sensor and a DHT11 temperature sensor, shows the readings on an LCD, and lights an LED or sounds a buzzer when they get dangerous.",
       "The Flask server saves each reading to Supabase and sends a push notification at three levels: warning, urgent and critical.",
       "The app has a live dashboard, an alert history and settings for the alert levels.",

@@ -11,7 +11,8 @@ export function Line({ children, delay = 0, className = "", inView = false }: { 
   const reduce = useReducedMotion();
   const ready = useReady();
   const hidden = { y: reduce ? 0 : "108%", opacity: reduce ? 0 : 1, filter: reduce ? "none" : "blur(10px)" };
-  const shown = { y: 0, opacity: 1, filter: "blur(0px)" };
+  /* The blur is dropped once the line has landed: Safari clips a filtered line to its box, which cut off the tails of y, p and j. */
+  const shown = { y: 0, opacity: 1, filter: reduce ? "none" : "blur(0px)", transitionEnd: { filter: "none" } };
   return (
     <span className={`ln ${className}`}>
       <motion.span
