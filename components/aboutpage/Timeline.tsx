@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { Rise } from "../Motion";
 import AboutIntro from "./Intro";
 import Facts from "./Facts";
+import Strip from "./Strip";
 import { about, timeline } from "@/lib/about";
 
 /* The story year by year. The year stays pinned while its part scrolls past, and a line fills as you go. */
@@ -36,6 +37,7 @@ function Item({ t }: { t: (typeof timeline)[number] }) {
       <div className="tl-body">
         <h3>{t.title}</h3>
         <p>{t.text}</p>
+        <Strip media={t.media} cover={t.cover} />
       </div>
     </li>
   );

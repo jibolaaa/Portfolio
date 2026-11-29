@@ -72,12 +72,16 @@ export const projects: Project[] = [
     summary: "A fire and gas alarm. Sensors on an ESP32 sound a buzzer in the room and send readings to a server, which pushes warning, urgent and critical alerts to your phone. My final-year project, built in a team of two.",
     points: [
       "Co-built every layer with one teammate: ESP32 firmware in C++, a Flask API on Supabase and a React Native app.",
-      "The ESP32 reads gas and temperature sensors, sounds a buzzer at danger levels and sends readings over Wi-Fi.",
-      "Phones get warning, urgent and critical alerts, plus a live dashboard and alert history.",
+      "Every five seconds the ESP32 reads an MQ-2 gas sensor and a DHT11 temperature sensor, shows the readings on an LCD, and lights an LED or sounds a buzzer when they get dangerous.",
+      "The Flask server saves each reading to Supabase and sends a push notification at three levels: warning, urgent and critical.",
+      "The app has a live dashboard, an alert history and settings for the alert levels.",
     ],
-    stack: ["ESP32", "C++", "Flask", "Supabase", "React Native", "TypeScript"],
+    stack: ["ESP32", "C++", "Flask", "Supabase", "React Native", "Expo", "TypeScript"],
     links: [{ label: "Ask for a walkthrough", href: "https://wa.me/2348105432993?text=" + encodeURIComponent("Hi Ibrahim, I'd like a walkthrough of FireSafe.") }],
-    gallery: [],
+    gallery: [
+      { src: "/img/tl/2026-device.webp", alt: "The FireSafe unit: sensors, a fan, a screen and batteries on a wooden board" },
+      { src: "/img/tl/2026-proto.webp", alt: "The breadboard prototype in front of a laptop showing the circuit diagram" },
+    ],
   },
   {
     slug: "golden-hour", no: "03", kind: "Café website", title: "Golden Hour", tilt: -1.6, note: "Concept site",

@@ -54,5 +54,5 @@ export function Reveal({ children, className = "" }: { children: ReactNode; clas
 }
 
 export function Photo({ id, alt, sizes }: { id: string; alt: string; sizes: string }) {
-  return <Image src={unsplash(id, 1200)} alt={alt} fill sizes={sizes} style={{ objectFit: "cover" }} />;
+  return <Image src={id.startsWith("/") ? id : unsplash(id, 1200)} alt={alt} fill sizes={sizes} style={{ objectFit: "cover" }} />;
 }

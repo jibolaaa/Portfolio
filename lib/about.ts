@@ -1,7 +1,7 @@
 /* The About page's words. Facts come from Ibrahim's CV and what he has told me; the story grows as he adds more. */
 export const about = {
-  intro: "I’m Ibrahim, a software engineer in Lagos. I started writing code in 2023, and I’ve been building since.",
-  lit: "Since 2023 I’ve built an online store with the back office it runs on, a fire and gas alarm with its own phone app, and websites for local businesses. I like picking the layout and the look, planning how everything fits together underneath, and making something a business owner is proud to show off.",
+  intro: "I’m Ibrahim, a software engineer in Lagos. I started writing code in 2024, and I’ve been building since.",
+  lit: "Since 2024 I’ve built an online store with the back office it runs on, a fire and gas alarm with its own phone app, and websites for local businesses. I like picking the layout and the look, planning how everything fits together underneath, and making something a business owner is proud to show off.",
   goodAt: [
     { t: "Layout and design", d: "Picking the layout and the look, so the page is easy to use and good to look at." },
     { t: "How it fits together", d: "Planning the structure underneath: the data, the payments and who can see what." },
@@ -12,12 +12,54 @@ export const about = {
   nysc: "NYSC: awaiting mobilisation",
 };
 
-export const timeline = [
-  { year: "2023", title: "First lines of code", text: "I started writing code, and haven’t stopped since." },
-  { year: "2025", title: "SIWES at SIFAX Group", text: "Six months of IT support at Tin Can Island, Lagos: staff accounts on the company domain, computer repairs and LAN cabling." },
-  { year: "2026", title: "FireSafe, graded A", text: "My final-year project, built with a friend: an ESP32 fire and gas alarm that sends warnings to a phone app. We made a lot of memories building it." },
-  { year: "2026", title: "Graduated from Bowen University", text: "B.Sc. Software Engineering, Bowen University, Iwo." },
-  { year: "2026", title: "STRIDE", text: "An online sneaker store with a Paystack checkout, and the back office the shop runs on, with a sign-in for each member of staff." },
+/* Photos and clips for each step. Sizes are the files' own, so the prints keep their shape. */
+export type TMedia = { src: string; alt: string; cap: string; w: number; h: number; video?: string };
+export type TStep = { year: string; title: string; text: string; media?: TMedia[]; cover?: "stride" };
+
+export const timeline: TStep[] = [
+  {
+    year: "2024", title: "First lines of code",
+    text: "I started with an HTML and CSS course, and spent a whole file just on buttons. Then I began rebuilding designs I liked from Behance, to practise.",
+    media: [
+      { src: "/img/tl/2024-code.webp", w: 1290, h: 1162, cap: "Learning CSS, July 2024", alt: "CSS for buttons in VS Code, from an HTML and CSS course" },
+      { src: "/img/tl/2024-buttons.webp", w: 1290, h: 1119, cap: "“Just for buttons”", alt: "A page with Subscribe, Join and Tweet buttons" },
+      { src: "/img/tl/2024-bakery.webp", w: 1290, h: 652, cap: "Rebuilding a Behance design", alt: "A bakery page being rebuilt beside its Behance reference" },
+    ],
+  },
+  {
+    year: "2025", title: "SIWES at SIFAX Group",
+    text: "Six months of IT support at Tin Can Island, Lagos: staff accounts on the company domain, computer repairs and LAN cabling.",
+    media: [
+      { src: "/img/tl/2025-rack.webp", w: 1050, h: 1400, cap: "At the network rack, SIFAX", alt: "Ibrahim at an open network rack full of patch cables" },
+      { src: "/img/tl/2025-tincan.webp", w: 540, h: 920, cap: "Tin Can Island, 2025", alt: "Ibrahim and a colleague smiling outside at Tin Can Island" },
+    ],
+  },
+  {
+    year: "2026", title: "FireSafe, graded A",
+    text: "My final-year project, built with a friend. An ESP32 reads gas and temperature every five seconds, shows them on a screen and sounds a buzzer when it’s dangerous. A Flask server saves each reading and pushes alerts to our phone app. We made a lot of memories building it.",
+    media: [
+      { src: "/img/tl/2026-device.webp", w: 1280, h: 960, cap: "The FireSafe unit", alt: "The FireSafe unit: sensors, a fan, a screen and batteries on a wooden board" },
+      { src: "/img/tl/2026-test.webp", video: "/media/firesafe-test.mp4", w: 720, h: 900, cap: "Testing the gas sensor with perfume", alt: "Spraying perfume next to the FireSafe box to test the gas sensor" },
+      { src: "/img/tl/2026-esp32.webp", w: 1050, h: 1400, cap: "The ESP32 at its heart", alt: "The ESP32 board on a strip board, powered by USB" },
+      { src: "/img/tl/2026-diagram.webp", w: 540, h: 535, cap: "Planning the circuit", alt: "Circuit diagram: ESP32, gas sensor, temperature sensor and buzzer on a breadboard" },
+      { src: "/img/tl/2026-proto.webp", w: 1280, h: 960, cap: "The breadboard prototype", alt: "The breadboard prototype in front of a laptop showing the circuit diagram" },
+    ],
+  },
+  {
+    year: "2026", title: "Graduated from Bowen University",
+    text: "B.Sc. Software Engineering, Bowen University, Iwo. Then came sign-out day and thanksgiving.",
+    media: [
+      { src: "/img/tl/grad-portrait.webp", w: 1120, h: 1400, cap: "Graduation portrait", alt: "Ibrahim in a graduation cap and hood" },
+      { src: "/img/tl/grad-suits.webp", w: 1050, h: 1400, cap: "Final year at Bowen", alt: "Five students in suits on the steps of a building" },
+      { src: "/img/tl/grad-signout.webp", w: 1400, h: 1050, cap: "Sign-out day", alt: "Friends in shirts covered in signatures on sign-out day" },
+      { src: "/img/tl/grad-thanks.webp", w: 1050, h: 1400, cap: "Thanksgiving", alt: "Two friends in green traditional outfits at the thanksgiving" },
+    ],
+  },
+  {
+    year: "2026", title: "STRIDE",
+    text: "An online sneaker store with a Paystack checkout, and the back office the shop runs on, with a sign-in for each member of staff.",
+    cover: "stride",
+  },
   { year: "Now", title: "Open to work", text: "Looking for a graduate or junior engineering role in Lagos or remote, and building websites and systems for businesses." },
 ];
 
